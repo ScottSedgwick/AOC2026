@@ -1,0 +1,100 @@
+cabal-version:       3.0
+name:                aoc2026
+version:             0.0.0.0
+synopsis:            See README for more info
+description:
+    See README for more info.
+    See README.md for more details.
+license:             MIT
+license-file:        LICENSE
+author:              Scott Sedgwick
+maintainer:          Scott Sedgwick <scott.sedgwick@gmail.com>
+copyright:           2026 Scott Sedgwick
+build-type:          Simple
+extra-doc-files:     README.md
+                     CHANGELOG.md
+tested-with:         GHC == 9.10.3
+                     GHC == 9.12.2
+
+common common-options
+  build-depends:       base >= 4.20.2.0 && < 4.22
+
+  ghc-options:         -Wall
+                       -Wcompat
+                       -Widentities
+                       -Wincomplete-uni-patterns
+                       -Wincomplete-record-updates
+                       -Wredundant-constraints
+                       -Wnoncanonical-monad-instances
+  if impl(ghc >= 8.2)
+    ghc-options:       -fhide-source-paths
+  if impl(ghc >= 8.4)
+    ghc-options:       -Wmissing-export-lists
+                       -Wpartial-fields
+  if impl(ghc >= 8.8)
+    ghc-options:       -Wmissing-deriving-strategies
+                       -fwrite-ide-info
+                       -hiedir=.hie
+  if impl(ghc >= 8.10)
+    ghc-options:       -Wunused-packages
+  if impl(ghc >= 9.0)
+    ghc-options:       -Winvalid-haddock
+  if impl(ghc >= 9.2)
+    ghc-options:       -Wredundant-bang-patterns
+                       -Woperator-whitespace
+  if impl(ghc >= 9.4  && < 9.10)
+    ghc-options:       -Wforall-identifier
+  if impl(ghc >= 9.4)
+    ghc-options:       -Wredundant-strictness-flags
+  if impl(ghc >= 9.8)
+    ghc-options:       -Wterm-variable-capture
+                       -Winconsistent-flags
+  if impl(ghc >= 9.10)
+    ghc-options:       -Wincomplete-record-selectors
+                       -Wdeprecated-type-abstractions
+                       -Wdata-kinds-tc
+                       -Wdefaulted-exception-context
+  if impl(ghc >= 9.12)
+    ghc-options:       -Wview-pattern-signatures
+
+  default-language:    Haskell2010
+  default-extensions:  ConstraintKinds
+                       DeriveGeneric
+                       GeneralizedNewtypeDeriving
+                       InstanceSigs
+                       KindSignatures
+                       LambdaCase
+                       OverloadedStrings
+                       RecordWildCards
+                       ScopedTypeVariables
+                       StandaloneDeriving
+                       TupleSections
+                       TypeApplications
+                       ViewPatterns
+
+library
+  import:              common-options
+  build-depends:       MissingH
+  hs-source-dirs:      src
+  exposed-modules:     Util.Parser
+                     , Day01.Lib
+
+
+executable aoc2026
+  import:              common-options
+  hs-source-dirs:      app
+  main-is:             Main.hs
+  build-depends:       aoc2026
+  ghc-options:         -threaded
+                       -rtsopts
+                       -with-rtsopts=-N
+
+test-suite aoc2026-test
+  import:              common-options
+  type:                exitcode-stdio-1.0
+  hs-source-dirs:      test
+  main-is:             Spec.hs
+  build-depends:       aoc2026
+  ghc-options:         -threaded
+                       -rtsopts
+                       -with-rtsopts=-N
