@@ -1,6 +1,7 @@
 module Main (main) where
 
-import Day01Lib (dayName, parseInput, part1, part2)
+import Day01Lib (DataType, dayName)
+import Util.AocDay(AocDay(..))
 import Util.DataFiles (dataFile, testFile)
 
 main :: IO ()
@@ -14,7 +15,7 @@ runDay :: FilePath -> IO ()
 runDay f = do
   putStrLn ("Data File: " ++ f)
   raw <- readFile f
-  let xs = parseInput raw
+  let xs = parseInput raw :: DataType
   putStrLn "Part 1:"
   print (part1 xs)
   putStrLn "Part 2:"
