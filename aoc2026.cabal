@@ -99,6 +99,7 @@ test-suite aoc2026-test
   hs-source-dirs:      test
   main-is:             Spec.hs
   other-modules:       Day01Spec
+                     , StringUtilSpec
   build-depends:       aoc2026
                      , hspec
   build-tool-depends:  hspec-discover:hspec-discover
