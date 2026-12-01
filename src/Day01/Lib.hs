@@ -1,9 +1,9 @@
 module Day01.Lib where
 
-import Data.Char (isAlpha)
+import Data.Char (digitToInt, isDigit)
 import Data.List (find)
-import Data.String.Utils (replace)
 import Util.Parser (strToListStr)
+import Util.StringUtil (replace)
 
 dayName :: String
 dayName = "Day01"
@@ -26,9 +26,9 @@ getP1 :: String -> Integer
 getP1 x = getP1' x * 10 + getP1' (reverse x)
 
 getP1' :: String -> Integer
-getP1' xs = read [z]
+getP1' xs = fromIntegral $ digitToInt z
   where
-    y = find (\x -> not (isAlpha x)) xs
+    y = find (\x -> isDigit x) xs
     z = maybe '0' id y
 
 part2 :: DataType -> Integer

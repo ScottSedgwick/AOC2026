@@ -74,9 +74,9 @@ common common-options
 
 library
   import:              common-options
-  build-depends:       MissingH
   hs-source-dirs:      src
   exposed-modules:     Util.Parser
+                     , Util.StringUtil
                      , Day01.Lib
 
 
@@ -94,7 +94,10 @@ test-suite aoc2026-test
   type:                exitcode-stdio-1.0
   hs-source-dirs:      test
   main-is:             Spec.hs
+  other-modules:       Day01Spec
   build-depends:       aoc2026
+                     , hspec
+  build-tool-depends:  hspec-discover:hspec-discover
   ghc-options:         -threaded
                        -rtsopts
                        -with-rtsopts=-N
