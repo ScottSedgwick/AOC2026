@@ -3,6 +3,7 @@ module Main (main) where
 import Day01Lib (DataType, dayName)
 import Util.AocDay(AocDay(..))
 import Util.DataFiles (dataFile, testFile)
+import Data.List (group, sort, sortOn)
 
 main :: IO ()
 main = do

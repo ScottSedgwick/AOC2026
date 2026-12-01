@@ -6,36 +6,26 @@ module Day01Lib
 where
 
 import Data.Char (digitToInt, isDigit)
-import Data.List (find)
+import Data.List (group, sort, sortOn)
 import Util.AocDay(AocDay(..))
 import Util.Parser (splitLines)
 import Util.StringUtil (replace)
 
-type DataType = [String]
+type DataType = [Integer]
 
 dayName :: String
 dayName = "Day01"
 
 instance AocDay DataType where
   parseInput :: String -> DataType
-  parseInput = splitLines
+  parseInput = map (\x -> read x :: Integer) . splitLines
 
   part1 :: DataType -> Integer
-  part1 = sum . map p1
+  part1 xs = foldr (*) 1 $ map head ys
     where
-      p1 x = p1' x * 10 + p1' (reverse x)
-      p1' = fromIntegral . digitToInt . maybe '0' id . find isDigit
+      ys = take 3 $ reverse $ sortOn length $ group $ sort xs
 
   part2 :: DataType -> Integer
-  part2 = part1 . map p2
+  part2 xs = foldr (*) 1 $ map head ys
     where
-      p2 = replace ("zero", "z0o")
-          . replace ("one", "o1e")
-          . replace ("two", "t2o")
-          . replace ("three", "t3e")
-          . replace ("four", "f4r")
-          . replace ("five", "f5e")
-          . replace ("six", "s6x")
-          . replace ("seven", "s7n")
-          . replace ("eight", "e8t")
-          . replace ("nine", "n9e")
+      ys = take 3 $ sortOn length $ group $ sort xs
