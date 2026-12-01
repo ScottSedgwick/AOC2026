@@ -1,17 +1,20 @@
 module Main (main) where
 
-import Day01.Lib
+import Day01.Lib (dataFile, testFile, parseInput, part1, part2)
 
 main :: IO ()
 main = do
-  runDay testFile
-  runDay dataFile
+  testPath <- testFile
+  runDay testPath
+  dataPath <- dataFile
+  runDay dataPath
 
-runDay :: String -> IO ()
+runDay :: FilePath -> IO ()
 runDay f = do
   putStrLn ("Data File: " ++ f)
-  xs <- parse f
-  putStrLn("Part 1:")
+  raw <- readFile f
+  let xs = parseInput raw
+  putStrLn "Part 1:"
   print (part1 xs)
-  putStrLn("Part 2:")
+  putStrLn "Part 2:"
   print (part2 xs)

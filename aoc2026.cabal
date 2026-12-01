@@ -13,6 +13,8 @@ copyright:           2026 Scott Sedgwick
 build-type:          Simple
 extra-doc-files:     README.md
                      CHANGELOG.md
+data-files:          data/Day01/Data.txt
+                     data/Day01/Test.txt
 tested-with:         GHC == 9.10.3
                      GHC == 9.12.2
 
@@ -75,9 +77,11 @@ common common-options
 library
   import:              common-options
   hs-source-dirs:      src
+  autogen-modules:     Paths_aoc2026
   exposed-modules:     Util.Parser
                      , Util.StringUtil
                      , Day01.Lib
+  other-modules:       Paths_aoc2026
 
 
 executable aoc2026

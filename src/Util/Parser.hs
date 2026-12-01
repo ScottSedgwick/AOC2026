@@ -1,6 +1,4 @@
-module Util.Parser where
+module Util.Parser (splitLines) where
 
-strToListStr :: String -> IO [String]
-strToListStr fname = do
-  xs <- readFile fname
-  pure $ lines xs
+splitLines :: String -> [String]
+splitLines = lines
