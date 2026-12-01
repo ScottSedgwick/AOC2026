@@ -86,6 +86,7 @@ library
                      , Util.StringUtil
                      , Day01Lib
   other-modules:       Paths_aoc2026
+  build-depends:       safe
 
 
 executable aoc2026

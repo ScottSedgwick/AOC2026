@@ -10,10 +10,10 @@ spec = do
   describe (dayName <> " Test") $ do
     raw <- runIO (testFile dayName >>= readFile)
     let testData = parseInput raw :: DataType
-    it "part1" $ part1 testData `shouldBe` 209
-    it "part2" $ part2 testData `shouldBe` 281
+    it "part1" $ part1 testData `shouldBe` 186276
+    it "part2" $ part2 testData `shouldBe` 193050
   describe "Day01 Data" $ do
     raw <- runIO (dataFile dayName >>= readFile)
     let realData = parseInput raw :: DataType
-    it "part1" $ part1 realData `shouldBe` 53386
-    it "part2" $ part2 realData `shouldBe` 53312
+    it "part1" $ part1 realData `shouldBe` 689672100
+    it "part2" $ part2 realData `shouldBe` 157068288
