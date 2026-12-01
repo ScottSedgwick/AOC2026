@@ -1,6 +1,6 @@
 module Day01Spec (spec) where
 
-import Day01.Lib (dayName, dataFile, testFile, parseInput, part1, part2)
+import Day01Lib (dayName, dataFile, testFile, parseInput, part1, part2)
 import Test.Hspec
 
 spec :: Spec

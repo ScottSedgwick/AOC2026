@@ -1,4 +1,4 @@
-module Day01.Lib
+module Day01Lib
   ( dayName,
     DataType,
     dataFile,

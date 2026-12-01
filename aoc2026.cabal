@@ -80,7 +80,7 @@ library
   autogen-modules:     Paths_aoc2026
   exposed-modules:     Util.Parser
                      , Util.StringUtil
-                     , Day01.Lib
+                     , Day01Lib
   other-modules:       Paths_aoc2026
 
 

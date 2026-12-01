@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Day01.Lib (dataFile, testFile, parseInput, part1, part2)
+import Day01Lib (dataFile, testFile, parseInput, part1, part2)
 
 main :: IO ()
 main = do
