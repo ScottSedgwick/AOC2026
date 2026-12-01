@@ -1,12 +1,13 @@
 module Main (main) where
 
-import Day01Lib (dataFile, testFile, parseInput, part1, part2)
+import Day01Lib (dayName, parseInput, part1, part2)
+import Util.DataFiles (dataFile, testFile)
 
 main :: IO ()
 main = do
-  testPath <- testFile
+  testPath <- testFile dayName
   runDay testPath
-  dataPath <- dataFile
+  dataPath <- dataFile dayName
   runDay dataPath
 
 runDay :: FilePath -> IO ()

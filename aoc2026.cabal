@@ -78,7 +78,8 @@ library
   import:              common-options
   hs-source-dirs:      src
   autogen-modules:     Paths_aoc2026
-  exposed-modules:     Util.Parser
+  exposed-modules:     Util.DataFiles
+                     , Util.Parser
                      , Util.StringUtil
                      , Day01Lib
   other-modules:       Paths_aoc2026
