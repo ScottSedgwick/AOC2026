@@ -1,9 +1,10 @@
 module Main (main) where
 
-import Day01Lib (DataType, dayName)
+import Day02Lib (DataType, dayName, indices)
 import Util.AocDay(AocDay(..))
 import Util.DataFiles (dataFile, testFile)
 import Data.List (group, sort, sortOn)
+import Data.String.Utils(strip)
 
 main :: IO ()
 main = do
@@ -16,7 +17,7 @@ runDay :: FilePath -> IO ()
 runDay f = do
   putStrLn ("Data File: " ++ f)
   raw <- readFile f
-  let xs = parseInput raw :: DataType
+  let xs = parseInput (strip raw) :: DataType
   putStrLn "Part 1:"
   print (part1 xs)
   putStrLn "Part 2:"

@@ -20,6 +20,7 @@ tested-with:         GHC == 9.10.3
 
 common common-options
   build-depends:       base >= 4.20.2.0 && < 4.22
+                     , MissingH
 
   ghc-options:         -Wall
                        -Wcompat
@@ -85,6 +86,7 @@ library
                      , Util.Parser
                      , Util.StringUtil
                      , Day01Lib
+                     , Day02Lib
   other-modules:       Paths_aoc2026
   build-depends:       safe
 
@@ -104,6 +106,7 @@ test-suite aoc2026-test
   hs-source-dirs:      test
   main-is:             Spec.hs
   other-modules:       Day01Spec
+                     , Day02Spec
   build-depends:       aoc2026
                      , hspec
   build-tool-depends:  hspec-discover:hspec-discover
