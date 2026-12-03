@@ -78,6 +78,7 @@ common common-options
 
 library
   import:              common-options
+  ghc-options:         -Wno-orphans
   hs-source-dirs:      src
   autogen-modules:     Paths_aoc2026
   exposed-modules:     Util.AocDay

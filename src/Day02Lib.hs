@@ -1,4 +1,3 @@
-{-# OPTIONS_GHC -Wno-orphans #-}
 module Day02Lib
   ( dayName,
     DataType,
