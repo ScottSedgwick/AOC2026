@@ -1,6 +1,6 @@
 module Main (main) where
 
-import Day02Lib (DataType, dayName)
+import Day03Lib (DataType, dayName)
 import Util.AocDay(AocDay(..))
 import Util.DataFiles (dataFile, testFile)
 
