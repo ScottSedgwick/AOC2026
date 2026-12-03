@@ -1,6 +1,7 @@
-module Util.StringUtil (replace) where
+module Util.StringUtil (replace, strip) where
 
-import Data.List (stripPrefix)
+import Data.Char (isSpace)
+import Data.List (dropWhileEnd, stripPrefix)
 
 replace :: (String, String) -> String -> String
 replace (old, new) = go
@@ -10,3 +11,6 @@ replace (old, new) = go
       | null old = s
       | Just rest <- stripPrefix old s = new ++ go rest
       | otherwise = x : go xs
+
+strip :: String -> String
+strip = dropWhileEnd isSpace . dropWhile isSpace

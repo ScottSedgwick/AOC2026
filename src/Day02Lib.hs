@@ -7,10 +7,8 @@ module Day02Lib
 where
 
 import Data.List (findIndex)
-import Data.String.Utils(strip)
+import Util.StringUtil(strip)
 import Util.AocDay(AocDay(..))
-import Util.Parser (splitLines)
-import Safe (headDef)
 
 type DataType = String
 
@@ -19,7 +17,7 @@ dayName = "Day02"
 
 instance AocDay DataType where
   parseInput :: String -> DataType
-  parseInput = id
+  parseInput = strip
 
   part1 :: DataType -> Integer
   part1 xs = p1 (mkPairs xs)
@@ -30,14 +28,11 @@ instance AocDay DataType where
   part2 :: DataType -> Integer
   part2 xs = part1 ys
     where
-      cr = count 'r' xs
-      co = count 'o' xs
-      cy = count 'y' xs
-      cg = count 'g' xs
-      cb = count 'b' xs
-      cv = count 'v' xs
-      ys = replicate cr 'r' <> replicate cv 'v' <> replicate cb 'b'
-        <> replicate cg 'g' <> replicate cy 'y' <> replicate co 'o'
+      ys = mkStr 'r' xs <> mkStr 'v' xs <> mkStr 'b' xs
+        <> mkStr 'g' xs <> mkStr 'y' xs <> mkStr 'o' xs
+
+mkStr :: Char -> DataType -> DataType
+mkStr c xs = replicate (count c xs) c
 
 mkPairs :: DataType -> [(Char, Char)]
 mkPairs xs = zip (init ('r':xs)) xs
